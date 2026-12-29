@@ -1,0 +1,31 @@
+{
+  "name": "campus-pdf",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "postinstall": "node assets.mjs",
+    "dev": "next dev --webpack -H 127.0.0.1",
+    "build": "next build --webpack",
+    "start": "next start -H 127.0.0.1",
+    "test": "node --test engine.test.ts"
+  },
+  "dependencies": {
+    "next": "^16.0.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "pdfjs-dist": "^5.4.0",
+    "pdf-lib": "^1.17.1",
+    "mathjax-full": "^3.2.2",
+    "idb-keyval": "^6.2.2",
+    "lucide-react": "latest",
+    "@supabase/ssr": "latest",
+    "@supabase/supabase-js": "^2.80.0",
+    "postgres": "^3.4.7"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/node": "^24"
+  }
+}
