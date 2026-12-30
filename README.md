@@ -22,8 +22,8 @@ In Vercel, connect the `main` branch with the repository root (`.`) as Root Dire
 
 Production does not enable local sessions. Create a Supabase project, apply [control.sql](control.sql) once as migration owner, and configure its email OTP template to include `{{ .Token }}`. Give a private server role schema usage, profile select/insert/update, customer and subscription select, and execute on `campus.pro(uuid,text[])`. Set these environment variables in Vercel or a local `.env.local` before building:
 
-- `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` for email authentication.
-- `DATABASE_URL` for the server-only pooled Postgres connection.
+- `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` for email authentication. The server also accepts `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` or the corresponding anon keys.
+- `POSTGRES_URL` from Vercel’s Supabase integration for the server-only pooled connection. An explicit `DATABASE_URL` takes precedence. No duplicate variable is needed.
 - `STRIPE_PRO_PRICE_IDS` (optional): comma-separated authorized prices. Without matching, fresh subscription records users remain Free.
 
 Use `npm test` for engine tests and `npm run build` then `npm start` for production. The install script copies bundled PDF.js resources to the public directory. Keep install scripts enabled or run `node assets.mjs` before building. The app does not upload PDFs. Stripe synchronization, managed rendering, custom font embedding and cloud project sync are not included.

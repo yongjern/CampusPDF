@@ -2,10 +2,11 @@ import 'server-only';
 import postgres from 'postgres';
 import { initialLocale, type Locale } from '../locales';
 
+export const databaseUrl = process.env.DATABASE_URL || process.env.POSTGRES_URL;
 const state = globalThis as typeof globalThis & { campusDb?: ReturnType<typeof postgres> };
 function db() {
-  if (!process.env.DATABASE_URL) throw Error('Missing database configuration');
-  return state.campusDb ??= postgres(process.env.DATABASE_URL, { prepare: false, max: 4, idle_timeout: 20 });
+  if (!databaseUrl) throw Error('Missing database configuration');
+  return state.campusDb ??= postgres(databaseUrl, { prepare: false, max: 4, idle_timeout: 20 });
 }
 
 export async function profile(uid: string, guest: Locale) {
